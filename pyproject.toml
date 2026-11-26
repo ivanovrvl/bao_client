@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bao"
+version = "0.1.0"
+description = "OpenBao (vault.internal) client library and command-line tools"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["requests"]
+
+[project.optional-dependencies]
+totp = ["pyqrcode"]
+
+[project.scripts]
+bao-login = "bao.cli.login:cli"
+bao-logout = "bao.cli.logout:cli"
+bao-token = "bao.cli.token:cli"
+bao-kv-read = "bao.cli.kv_read:cli"
+bao-kv-list = "bao.cli.kv_list:cli"
+bao-totp-token = "bao.cli.totp_token:cli"
+bao-totp-qrcode = "bao.cli.totp_qrcode:cli"
+bao-totp-delete = "bao.cli.totp_delete:cli"
+
+[tool.setuptools]
+packages = ["bao", "bao.cli"]
+
+[tool.setuptools.package-data]
+bao = ["internal.root.crt"]
